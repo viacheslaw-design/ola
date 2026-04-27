@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="theme-color" content="#05060f" />
+  <meta name="description" content="Праздничная шоу-открытка для любимой жены Ольги" />
+  <title>Ольга, с днём рождения! — открытка для любимой жены</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Marck+Script&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --gold-1: #fff9e5;
+      --gold-2: #ffdf8a;
+      --gold-3: #f5b342;
+      --pink: #ff6bcb;
+      --violet: #8d5cff;
+      --cyan: #4ddfff;
+      --panel: rgba(16, 11, 34, 0.66);
+      --panel-strong: rgba(18, 12, 38, 0.86);
+      --panel-border: rgba(255, 220, 150, 0.5);
+      --safe-top: max(14px, env(safe-area-inset-top));
+      --safe-right: max(14px, env(safe-area-inset-right));
+      --safe-bottom: max(14px, env(safe-area-inset-bottom));
+      --safe-left: max(14px, env(safe-area-inset-left));
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #05060f;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      color: #fff;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(255, 220, 130, 0.24), transparent 28%),
+        radial-gradient(circle at 14% 24%, rgba(255, 80, 170, 0.22), transparent 28%),
+        radial-gradient(circle at 86% 22%, rgba(90, 210, 255, 0.18), transparent 27%),
+        radial-gradient(ellipse at 50% 47%, #2a2350 0%, #171231 38%, #090719 70%, #03020a 100%);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      touch-action: manipulation;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .scene {
+      position: fixed;
+      inset: 0;
+      isolation: isolate;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .scene.paused *,
+    .scene.paused *::before,
+    .scene.paused *::after {
+      animation-play-state: paused !important;
+    }
+
+    .bokeh,
+    .vignette,
+    .stars,
+    .glitter,
+    .confetti,
+    .fireworks,
+    .balloons {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .bokeh {
+      inset: -10%;
+      z-index: 0;
+      filter: blur(28px) saturate(112%);
+    }
+
+    .bokeh span {
+      position: absolute;
+      border-radius: 999px;
+      opacity: 0.5;
+      mix-blend-mode: screen;
+      transform: translate3d(0, 0, 0);
+      animation: bokehFloat 18s ease-in-out infinite;
+    }
+
+    .bokeh span:nth-child(1) {
+      width: 32vmax;
+      height: 32vmax;
+      left: 3%;
+      top: 6%;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 208, 91, 0.82), transparent 64%);
+    }
+
+    .bokeh span:nth-child(2) {
+      width: 28vmax;
+      height: 28vmax;
+      right: 2%;
+      top: 8%;
+      background: radial-gradient(circle at 60% 35%, rgba(255, 88, 166, 0.68), transparent 64%);
+      animation-delay: -6s;
+    }
+
+    .bokeh span:nth-child(3) {
+      width: 34vmax;
+      height: 34vmax;
+      left: 20%;
+      bottom: -14%;
+      background: radial-gradient(circle at 50% 50%, rgba(155, 98, 255, 0.55), transparent 63%);
+      animation-delay: -10s;
+    }
+
+    @keyframes bokehFloat {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(0, -2.5vh, 0) scale(1.05);
+      }
+    }
+
+    .vignette {
+      z-index: 1;
+      background:
+        radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.52) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.12), transparent 20%, rgba(0, 0, 0, 0.34));
+    }
+
+    .stars {
+      z-index: 2;
+    }
+
+    .star {
+      position: absolute;
+      width: var(--size);
+      height: var(--size);
+      left: var(--left);
+      top: var(--top);
+      border-radius: 50%;
+      background: var(--color);
+      opacity: 0.48;
+      box-shadow: 0 0 7px var(--color);
+      transform: translateZ(0);
+      animation: twinkle var(--duration) ease-in-out var(--delay) infinite;
+    }
+
+    .star.star-shape {
+      border-radius: 0;
+      clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0 50%, 40% 38%);
+    }
+
+    @keyframes twinkle {
+      0%,
+      100% {
+        opacity: 0.2;
+        transform: translateZ(0) scale(0.72);
+      }
+      50% {
+        opacity: 1;
+        transform: translateZ(0) scale(1.22);
+      }
+    }
+
+    .glitter {
+      z-index: 6;
+      opacity: 0;
+      mix-blend-mode: screen;
+      transition: opacity 0.9s ease;
+    }
+
+    .started .glitter {
+      opacity: 0.75;
+    }
+
+    .final-calm .glitter {
+      opacity: 0.36;
+    }
+
+    .glitter-dot {
+      position: absolute;
+      left: var(--left);
+      top: var(--top);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: var(--color);
+      box-shadow: 0 0 7px var(--color);
+      opacity: 0;
+      transform: translateZ(0);
+      animation: glitterRise var(--duration) ease-in-out var(--delay) infinite;
+    }
+
+    @keyframes glitterRise {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 38px, 0) scale(0.24);
+      }
+      24% {
+        opacity: 0.92;
+      }
+      76% {
+        opacity: 0.62;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(0, -118px, 0) scale(1);
+      }
+    }
+
+    .frame {
+      position: fixed;
+      inset: clamp(10px, 1.6vw, 22px);
+      z-index: 9;
+      pointer-events: none;
+      border: 1px solid rgba(255, 221, 146, 0.34);
+      border-radius: clamp(18px, 2vw, 30px);
+      box-shadow:
+        0 0 0 1px rgba(255, 238, 181, 0.11) inset,
+        0 0 42px rgba(255, 195, 70, 0.13),
+        0 0 30px rgba(0, 0, 0, 0.48);
+      opacity: 0.72;
+    }
+
+    .frame::before,
+    .frame::after {
+      content: "";
+      position: absolute;
+      width: min(110px, 18vw);
+      height: min(110px, 18vw);
+      border: 2px solid rgba(255, 223, 150, 0.42);
+    }
+
+    .frame::before {
+      top: -2px;
+      left: -2px;
+      border-right: 0;
+      border-bottom: 0;
+      border-radius: 24px 0 0 0;
+    }
+
+    .frame::after {
+      right: -2px;
+      bottom: -2px;
+      border-left: 0;
+      border-top: 0;
+      border-radius: 0 0 24px 0;
+    }
+
+    .stage-badge {
+      position: fixed;
+      z-index: 46;
+      top: var(--safe-top);
+      left: var(--safe-left);
+      max-width: min(58vw, 360px);
+      padding: 9px 13px 10px;
+      border: 1px solid rgba(255, 225, 160, 0.35);
+      border-radius: 999px;
+      background: rgba(8, 7, 21, 0.46);
+      color: rgba(255, 242, 214, 0.92);
+      font: 700 13px/1.15 "Segoe UI", system-ui, sans-serif;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      backdrop-filter: blur(7px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .started .stage-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .greeting {
+      position: fixed;
+      z-index: 24;
+      top: clamp(66px, 8.5svh, 104px);
+      left: 50%;
+      width: min(94vw, 1100px);
+      padding: 0 clamp(8px, 1.2vw, 18px);
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .pretitle,
+    .title,
+    .subtitle {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+    }
+
+    .pretitle {
+      margin: 0 auto 9px;
+      color: rgba(255, 242, 212, 0.9);
+      font-size: clamp(18px, 4vw, 28px);
+      line-height: 1.18;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+      letter-spacing: 0.02em;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .title {
+      position: relative;
+      margin: 0;
+      font-family: "Marck Script", "Comic Sans MS", cursive;
+      font-size: clamp(50px, 9.2vw, 92px);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      color: transparent;
+      background:
+        linear-gradient(180deg, #fffdf4 0%, #ffedba 16%, #f7cc63 36%, #dba143 58%, #8a5b18 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter:
+        drop-shadow(0 2px 0 rgba(0, 0, 0, 0.45))
+        drop-shadow(0 0 14px rgba(255, 214, 116, 0.58));
+      transition: opacity 1s cubic-bezier(0.18, 0.8, 0.2, 1), transform 1s cubic-bezier(0.18, 0.8, 0.2, 1);
+    }
+
+    .title::before {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      color: rgba(255, 197, 81, 0.58);
+      -webkit-text-fill-color: rgba(255, 197, 81, 0.58);
+      filter: blur(14px);
+      transform: translateY(5px);
+      opacity: 0.82;
+    }
+
+    .title::after {
+      content: "";
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      top: 58%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 244, 188, 0.94), transparent);
+      opacity: 0;
+      transform: translate3d(-28%, 0, 0);
+    }
+
+    .show-title .title::after {
+      animation: titleShine 1.35s ease-out 0.35s forwards;
+    }
+
+    @keyframes titleShine {
+      0% {
+        opacity: 0;
+        transform: translate3d(-28%, 0, 0);
+      }
+      25% {
+        opacity: 0.92;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(28%, 0, 0);
+      }
+    }
+
+    .subtitle {
+      margin: clamp(9px, 1.4vw, 18px) auto 0;
+      max-width: 850px;
+      color: rgba(255, 242, 212, 0.98);
+      font-size: clamp(20px, 4.1vw, 31px);
+      line-height: 1.22;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.72);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .show-pretitle .pretitle,
+    .show-title .title,
+    .show-cake .subtitle {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .show-title .title {
+      animation: titleBreath 4.8s ease-in-out 1.2s infinite;
+    }
+
+    @keyframes titleBreath {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(0, -2px, 0) scale(1.012);
+      }
+    }
+
+    .wish-card {
+      position: fixed;
+      z-index: 26;
+      left: 50%;
+      top: clamp(245px, 35svh, 340px);
+      width: min(90vw, 760px);
+      padding: clamp(16px, 2.4vw, 28px) clamp(18px, 3.5vw, 38px);
+      border: 1px solid rgba(255, 225, 160, 0.46);
+      border-radius: clamp(22px, 3vw, 36px);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.035)),
+        rgba(13, 9, 31, 0.64);
+      box-shadow:
+        0 20px 48px rgba(0, 0, 0, 0.35),
+        0 0 34px rgba(255, 202, 92, 0.12),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      text-align: center;
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transform: translate3d(-50%, 22px, 0) scale(0.98);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .show-wish .wish-card {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0) scale(1);
+    }
+
+    .wish-kicker {
+      margin: 0 0 9px;
+      color: rgba(255, 226, 160, 0.86);
+      font: 700 clamp(13px, 2.7vw, 17px)/1.2 "Segoe UI", system-ui, sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .wish-text {
+      margin: 0;
+      color: #fff6dc;
+      font-size: clamp(25px, 4.8vw, 42px);
+      line-height: 1.12;
+      font-weight: 700;
+      text-wrap: balance;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.68);
+    }
+
+    .wish-text span {
+      display: block;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+
+    .show-wish .wish-text span {
+      animation: lineIn 0.62s ease var(--d) forwards;
+    }
+
+    @keyframes lineIn {
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .final-card {
+      position: fixed;
+      z-index: 30;
+      left: 50%;
+      top: clamp(250px, 37svh, 380px);
+      width: min(88vw, 650px);
+      padding: clamp(17px, 2.4vw, 26px) clamp(18px, 3vw, 32px);
+      border: 1px solid rgba(255, 225, 160, 0.5);
+      border-radius: clamp(22px, 3vw, 34px);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 217, 116, 0.16), transparent 55%),
+        rgba(9, 7, 24, 0.74);
+      box-shadow:
+        0 20px 52px rgba(0, 0, 0, 0.38),
+        0 0 42px rgba(255, 203, 94, 0.18),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(-50%, 22px, 0) scale(0.98);
+      transition: opacity 1s ease, transform 1s ease;
+      backdrop-filter: blur(7px);
+    }
+
+    .show-final .final-card {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0) scale(1);
+    }
+
+    .show-final .wish-card,
+    .final-calm .wish-card {
+      opacity: 0;
+      transform: translate3d(-50%, -18px, 0) scale(0.98);
+    }
+
+    .final-eyebrow {
+      margin: 0 0 7px;
+      color: rgba(255, 226, 160, 0.88);
+      font: 700 clamp(12px, 2.6vw, 16px)/1.2 "Segoe UI", system-ui, sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .final-title {
+      margin: 0;
+      color: #fff6dc;
+      font-family: "Marck Script", "Comic Sans MS", cursive;
+      font-size: clamp(32px, 7vw, 56px);
+      line-height: 1.05;
+      text-shadow: 0 0 18px rgba(255, 208, 99, 0.45), 0 2px 0 rgba(0, 0, 0, 0.42);
+    }
+
+    .final-text {
+      margin: 10px auto 0;
+      max-width: 540px;
+      color: rgba(255, 246, 220, 0.94);
+      font-size: clamp(20px, 4.2vw, 30px);
+      line-height: 1.18;
+      text-wrap: balance;
+    }
+
+    .signature {
+      position: fixed;
+      z-index: 31;
+      right: clamp(20px, 3.2vw, 48px);
+      bottom: clamp(18px, 3vw, 42px);
+      margin: 0;
+      max-width: min(90vw, 440px);
+      color: #ffe9b5;
+      font-family: "Marck Script", cursive;
+      font-size: clamp(24px, 3.1vw, 40px);
+      line-height: 1.22;
+      text-align: right;
+      text-shadow: 0 0 16px rgba(255, 200, 90, 0.46), 0 2px 0 rgba(0, 0, 0, 0.48);
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      pointer-events: none;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .show-final .signature {
+      opacity: 0.95;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .cake-wrap {
+      position: fixed;
+      z-index: 18;
+      left: 50%;
+      bottom: clamp(28px, 5svh, 54px);
+      width: min(78vw, 640px);
+      transform: translate3d(-50%, 120px, 0) scale(0.95);
+      opacity: 0;
+      filter: drop-shadow(0 -8px 26px rgba(0, 0, 0, 0.48));
+      pointer-events: none;
+    }
+
+    .cake-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .show-cake .cake-wrap {
+      animation: cakeRise 1.05s cubic-bezier(0.14, 0.86, 0.2, 1.08) forwards;
+    }
+
+    @keyframes cakeRise {
+      72% {
+        opacity: 1;
+        transform: translate3d(-50%, -8px, 0) scale(1.018);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0) scale(1);
+      }
+    }
+
+    .candle-body {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+
+    .candles-on .candle-body {
+      animation: candlePop 0.48s ease var(--delay) forwards;
+    }
+
+    @keyframes candlePop {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scaleY(0.25);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+      }
+    }
+
+    .candle-flame,
+    .flame-core {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+
+    .candles-on .candle-flame {
+      animation: flameOn 0.5s ease calc(var(--delay) + 0.36s) forwards,
+        flameFlicker 0.22s ease-in-out calc(var(--delay) + 0.95s) infinite alternate;
+    }
+
+    .candles-on .flame-core {
+      animation: flameOn 0.5s ease calc(var(--delay) + 0.42s) forwards,
+        coreFlicker 0.24s ease-in-out calc(var(--delay) + 1s) infinite alternate;
+    }
+
+    @keyframes flameOn {
+      from {
+        opacity: 0;
+        transform: scaleY(0.15) scaleX(0.45) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scaleY(1) scaleX(1) translateY(0);
+      }
+    }
+
+    @keyframes flameFlicker {
+      from {
+        transform: scaleX(0.93) scaleY(1.04) rotate(-3deg) translateX(-1px);
+      }
+      to {
+        transform: scaleX(1.12) scaleY(0.94) rotate(3deg) translateX(1px);
+      }
+    }
+
+    @keyframes coreFlicker {
+      from {
+        opacity: 0.7;
+        transform: scale(0.75) translateY(1px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1.04) translateY(-1px);
+      }
+    }
+
+    .cake-sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+    }
+
+    .candles-on .cake-sparkle {
+      animation: cakeSparkle 1.8s ease-in-out var(--spark-delay) infinite;
+    }
+
+    @keyframes cakeSparkle {
+      0%,
+      100% {
+        opacity: 0;
+        transform: scale(0.2) rotate(0deg);
+      }
+      42% {
+        opacity: 1;
+        transform: scale(1.2) rotate(20deg);
+      }
+      72% {
+        opacity: 0.58;
+        transform: scale(0.94) rotate(45deg);
+      }
+    }
+
+    .balloons {
+      z-index: 13;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    .show-final .balloons {
+      opacity: 0.9;
+    }
+
+    .final-calm .balloons {
+      opacity: 0.45;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      left: var(--left);
+      width: var(--w, clamp(58px, 7vw, 92px));
+      aspect-ratio: 1 / 1.32;
+      border-radius: 50% 50% 47% 53% / 58% 56% 44% 42%;
+      background:
+        radial-gradient(circle at 31% 24%, rgba(255, 255, 255, 0.62), transparent 36%),
+        linear-gradient(180deg, var(--c1), var(--c2));
+      box-shadow:
+        inset -8px -13px 16px rgba(0, 0, 0, 0.22),
+        0 14px 26px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform-origin: center bottom;
+      filter: saturate(1.08);
+    }
+
+    .show-final .balloon {
+      animation: balloonRise var(--duration, 18s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    .balloon::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 96%;
+      width: 14%;
+      height: 10%;
+      border-radius: 0 0 50% 50%;
+      background: linear-gradient(180deg, var(--c2), rgba(0, 0, 0, 0.15));
+      transform: translateX(-50%);
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 103%;
+      width: 2px;
+      height: 88px;
+      background: linear-gradient(rgba(255, 255, 255, 0.65), transparent);
+      transform: translateX(-50%);
+    }
+
+    .balloon-letter {
+      display: grid;
+      place-items: center;
+      color: rgba(255, 255, 255, 0.92);
+      font-family: "Marck Script", cursive;
+      font-size: clamp(34px, 4.6vw, 58px);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
+    }
+
+    @keyframes balloonRise {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(-4deg);
+      }
+      14% {
+        opacity: 0.92;
+      }
+      52% {
+        transform: translate3d(12px, -48vh, 0) rotate(3deg);
+      }
+      82% {
+        opacity: 0.84;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(-10px, -112vh, 0) rotate(-3deg);
+      }
+    }
+
+    .confetti {
+      z-index: 22;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -28px;
+      left: var(--left);
+      width: var(--width);
+      height: var(--height);
+      border-radius: 3px;
+      background: var(--color);
+      opacity: 0;
+      box-shadow: 0 0 7px rgba(255, 255, 255, 0.18);
+      transform: translateZ(0);
+      animation: confettiFall var(--duration) cubic-bezier(0.13, 0.36, 0.12, 1) var(--delay) forwards;
+    }
+
+    .confetti-piece.circle {
+      border-radius: 999px;
+    }
+
+    .confetti-piece.ribbon {
+      border-radius: 999px 4px 999px 4px;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -60px, 0) rotate(0deg) scale(0.76);
+      }
+      10% {
+        opacity: 1;
+      }
+      82% {
+        opacity: 0.92;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift), 112vh, 0) rotate(var(--rotate)) scale(1);
+      }
+    }
+
+    .fireworks {
+      z-index: 29;
+      overflow: hidden;
+    }
+
+    .spark {
+      position: absolute;
+      left: var(--left);
+      top: var(--top);
+      width: var(--size, 7px);
+      height: var(--size, 7px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0 14%, #fff8d5 15% 30%, var(--color) 48%, transparent 76%);
+      box-shadow:
+        0 0 10px var(--color),
+        0 0 20px var(--color);
+      opacity: 0;
+      transform: translateZ(0);
+      animation: sparkFly var(--duration, 1.16s) ease-out var(--delay, 0s) forwards;
+    }
+
+    .spark.flash {
+      mix-blend-mode: screen;
+      animation-duration: 0.42s;
+    }
+
+    @keyframes sparkFly {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1.18);
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--tx), var(--ty), 0) scale(0.18);
+      }
+    }
+
+    .sound-panel {
+      position: fixed;
+      top: var(--safe-top);
+      right: var(--safe-right);
+      z-index: 52;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .started .sound-panel {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .music-toggle,
+    .start-btn {
+      appearance: none;
+      border: 1px solid var(--panel-border);
+      border-radius: 999px;
+      color: #fff;
+      cursor: pointer;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06)),
+        rgba(15, 11, 33, 0.64);
+      box-shadow:
+        0 0 24px rgba(255, 231, 120, 0.2),
+        inset 0 0 22px rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(9px);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .music-toggle {
+      min-width: 144px;
+      padding: 11px 15px;
+      font: 700 14px/1.1 "Segoe UI", system-ui, sans-serif;
+    }
+
+    .start-btn {
+      width: min(100%, 360px);
+      padding: 16px 22px 17px;
+      font: 800 17px/1.12 "Segoe UI", system-ui, sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    .music-toggle:active,
+    .start-btn:active {
+      transform: scale(0.98);
+    }
+
+    .music-toggle:focus-visible,
+    .start-btn:focus-visible {
+      outline: 3px solid rgba(255, 226, 145, 0.75);
+      outline-offset: 3px;
+    }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(255, 214, 116, 0.16), transparent 34%),
+        rgba(2, 2, 10, 0.54);
+      backdrop-filter: blur(8px);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    .intro.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-card {
+      width: min(92vw, 520px);
+      padding: clamp(24px, 5vw, 42px);
+      border: 1px solid rgba(255, 225, 160, 0.44);
+      border-radius: clamp(26px, 4vw, 40px);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045)),
+        rgba(15, 10, 34, 0.78);
+      box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.45),
+        0 0 48px rgba(255, 204, 99, 0.14),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      text-align: center;
+    }
+
+    .intro-small {
+      color: rgba(255, 226, 160, 0.88);
+      font: 700 13px/1.2 "Segoe UI", system-ui, sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .intro-card h2 {
+      margin: 12px 0 8px;
+      font-family: "Marck Script", "Comic Sans MS", cursive;
+      font-size: clamp(42px, 10vw, 64px);
+      line-height: 1;
+      font-weight: 400;
+      color: #fff2c7;
+      text-shadow: 0 0 22px rgba(255, 207, 99, 0.48), 0 2px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .intro-card p {
+      margin: 0 auto 22px;
+      max-width: 420px;
+      color: rgba(255, 246, 225, 0.9);
+      font-size: clamp(18px, 4.2vw, 24px);
+      line-height: 1.18;
+    }
+
+    @media (max-width: 800px) {
+      body {
+        background:
+          radial-gradient(circle at 50% 10%, rgba(255, 220, 130, 0.22), transparent 28%),
+          radial-gradient(circle at 15% 23%, rgba(255, 80, 170, 0.18), transparent 29%),
+          radial-gradient(circle at 85% 22%, rgba(90, 210, 255, 0.15), transparent 28%),
+          #070616;
+      }
+
+      .bokeh {
+        filter: blur(18px) saturate(108%);
+      }
+
+      .title {
+        filter:
+          drop-shadow(0 2px 0 rgba(0, 0, 0, 0.45))
+          drop-shadow(0 0 10px rgba(255, 214, 116, 0.48));
+      }
+
+      .title::before {
+        filter: blur(9px);
+      }
+
+      .frame {
+        box-shadow:
+          0 0 0 1px rgba(255, 238, 181, 0.1) inset,
+          0 0 28px rgba(255, 195, 70, 0.1),
+          0 0 22px rgba(0, 0, 0, 0.46);
+      }
+
+      .stage-badge,
+      .wish-card,
+      .final-card,
+      .music-toggle,
+      .start-btn,
+      .intro {
+        backdrop-filter: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .frame {
+        inset: 10px;
+        border-radius: 18px;
+      }
+
+      .frame::before,
+      .frame::after {
+        width: 74px;
+        height: 74px;
+      }
+
+      .stage-badge {
+        top: 13px;
+        left: 12px;
+        max-width: calc(100vw - 178px);
+        padding: 8px 10px 9px;
+        font-size: 11px;
+      }
+
+      .sound-panel {
+        top: 11px;
+        right: 12px;
+      }
+
+      .music-toggle {
+        min-width: 136px;
+        padding: 10px 11px;
+        font-size: 13px;
+      }
+
+      .greeting {
+        top: clamp(72px, 10.5svh, 88px);
+        width: min(95vw, 640px);
+      }
+
+      .pretitle {
+        margin-bottom: 6px;
+        font-size: clamp(18px, 4.9vw, 23px);
+      }
+
+      .title {
+        font-size: clamp(46px, 13.2vw, 60px);
+        line-height: 0.98;
+        white-space: normal;
+        text-wrap: balance;
+      }
+
+      .subtitle {
+        margin-top: 7px;
+        max-width: 92vw;
+        font-size: clamp(17px, 4.8vw, 22px);
+        line-height: 1.12;
+      }
+
+      .wish-card {
+        top: clamp(245px, 34svh, 305px);
+        width: calc(100vw - 28px);
+        padding: 15px 16px 17px;
+        border-radius: 24px;
+      }
+
+      .wish-kicker {
+        margin-bottom: 7px;
+        font-size: 12px;
+        letter-spacing: 0.11em;
+      }
+
+      .wish-text {
+        font-size: clamp(25px, 7vw, 33px);
+        line-height: 1.08;
+      }
+
+      .cake-wrap {
+        width: min(92vw, 540px);
+        bottom: clamp(30px, 4.7svh, 48px);
+      }
+
+      .final-card {
+        top: clamp(260px, 36svh, 330px);
+        width: calc(100vw - 32px);
+        padding: 16px 16px 18px;
+        border-radius: 24px;
+      }
+
+      .final-title {
+        font-size: clamp(34px, 9.2vw, 48px);
+      }
+
+      .final-text {
+        font-size: clamp(19px, 5.2vw, 25px);
+        line-height: 1.13;
+      }
+
+      .signature {
+        left: 50%;
+        right: auto;
+        bottom: 13px;
+        width: 90vw;
+        text-align: center;
+        font-size: 22px;
+        transform: translate3d(-50%, 18px, 0);
+      }
+
+      .show-final .signature {
+        transform: translate3d(-50%, 0, 0);
+      }
+
+      .intro {
+        padding: 18px;
+      }
+
+      .intro-card {
+        padding: 25px 20px 24px;
+      }
+    }
+
+    @media (max-height: 760px) {
+      .greeting {
+        top: clamp(58px, 8.4svh, 72px);
+      }
+
+      .pretitle {
+        font-size: clamp(16px, 2.8svh, 20px);
+      }
+
+      .title {
+        font-size: clamp(40px, min(11.2vw, 7.2svh), 54px);
+      }
+
+      .subtitle {
+        margin-top: 5px;
+        font-size: clamp(15px, 2.55svh, 19px);
+        line-height: 1.1;
+      }
+
+      .wish-card {
+        top: clamp(210px, 31.5svh, 260px);
+        padding-top: 13px;
+        padding-bottom: 14px;
+      }
+
+      .wish-text {
+        font-size: clamp(22px, 5.7vw, 29px);
+      }
+
+      .cake-wrap {
+        width: min(82vw, 500px);
+        bottom: clamp(28px, 4.8svh, 40px);
+      }
+
+      .final-card {
+        top: clamp(218px, 33svh, 280px);
+        padding-top: 14px;
+        padding-bottom: 15px;
+      }
+
+      .final-title {
+        font-size: clamp(31px, 7.8vw, 42px);
+      }
+
+      .final-text {
+        margin-top: 7px;
+        font-size: clamp(18px, 4.6vw, 23px);
+      }
+
+      .signature {
+        bottom: 10px;
+        font-size: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+
+      .pretitle,
+      .title,
+      .subtitle,
+      .wish-card,
+      .final-card,
+      .cake-wrap,
+      .signature {
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene" id="scene" aria-label="Праздничная шоу-открытка для любимой жены Ольги">
+    <div class="bokeh" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="glitter" aria-hidden="true"></div>
+    <div class="confetti" aria-hidden="true"></div>
+    <div class="fireworks" aria-hidden="true"></div>
+
+    <div class="balloons" aria-hidden="true">
+      <span class="balloon balloon-letter" style="--left: 8%; --w: clamp(54px, 6.6vw, 86px); --c1: #ff6b9d; --c2: #ff8fab; --duration: 18s; --delay: -5s;">О</span>
+      <span class="balloon balloon-letter" style="--left: 28%; --w: clamp(54px, 6.6vw, 86px); --c1: #a855f7; --c2: #c084fc; --duration: 19s; --delay: -2s;">Л</span>
+      <span class="balloon balloon-letter" style="--left: 48%; --w: clamp(54px, 6.6vw, 86px); --c1: #22d3ee; --c2: #67e8f9; --duration: 17s; --delay: -6s;">Ь</span>
+      <span class="balloon balloon-letter" style="--left: 68%; --w: clamp(54px, 6.6vw, 86px); --c1: #f9c846; --c2: #ffd166; --duration: 18s; --delay: -8s;">Г</span>
+      <span class="balloon balloon-letter" style="--left: 86%; --w: clamp(54px, 6.6vw, 86px); --c1: #06d6a0; --c2: #91ffb0; --duration: 20s; --delay: -3s;">А</span>
+    </div>
+
+    <div class="frame" aria-hidden="true"></div>
+    <div class="stage-badge" id="stageBadge">Для любимой Ольги</div>
+
+    <main>
+      <section class="greeting" aria-live="polite">
+        <p class="pretitle">Моя любимая жена, сегодня всё сияет для тебя ✨</p>
+        <h1 class="title" data-text="Любимая Ольга, с днём рождения!">Любимая Ольга, с днём рождения!</h1>
+        <p class="subtitle">Пусть этот день будет наполнен улыбками, светом, нежностью и любовью</p>
+      </section>
+
+      <section class="wish-card" aria-live="polite">
+        <p class="wish-kicker">Моё пожелание</p>
+        <p class="wish-text">
+          <span style="--d: 0.10s">Любимая моя Ольга,</span>
+          <span style="--d: 0.34s">пусть каждый день дарит тебе</span>
+          <span style="--d: 0.58s">тепло, радость, вдохновение</span>
+          <span style="--d: 0.82s">и счастливые чудеса.</span>
+        </p>
+      </section>
+
+      <div class="cake-wrap" aria-hidden="true">
+        <svg viewBox="0 0 900 620" role="img" aria-label="Праздничный торт со свечами">
+          <defs>
+            <linearGradient id="cakePink" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff92df" />
+              <stop offset="0.46" stop-color="#ff4ead" />
+              <stop offset="1" stop-color="#c83cff" />
+            </linearGradient>
+            <linearGradient id="cakeGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff3a3" />
+              <stop offset="0.48" stop-color="#ffbd3d" />
+              <stop offset="1" stop-color="#ff7f5f" />
+            </linearGradient>
+            <linearGradient id="icing" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffaff" />
+              <stop offset="1" stop-color="#ffd8f6" />
+            </linearGradient>
+            <radialGradient id="flameGrad" cx="50%" cy="34%" r="70%">
+              <stop offset="0" stop-color="#fff" />
+              <stop offset="0.24" stop-color="#fff5a6" />
+              <stop offset="0.58" stop-color="#ffb02e" />
+              <stop offset="1" stop-color="#ff3d79" stop-opacity="0.35" />
+            </radialGradient>
+            <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="flameGlow" x="-120%" y="-140%" width="340%" height="360%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feColorMatrix in="blur" type="matrix" values="1 0 0 0 1  0 1 0 0 .56  0 0 1 0 .12  0 0 0 .95 0" result="warm" />
+              <feMerge>
+                <feMergeNode in="warm" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <ellipse cx="450" cy="564" rx="354" ry="46" fill="#05020d" opacity="0.48" />
+          <ellipse cx="450" cy="543" rx="330" ry="38" fill="#dff7ff" opacity="0.48" />
+          <ellipse cx="450" cy="535" rx="292" ry="29" fill="#fff" opacity="0.78" />
+
+          <g filter="url(#softGlow)">
+            <path d="M124 365 Q450 315 776 365 L740 530 Q450 578 160 530 Z" fill="url(#cakePink)" />
+            <path d="M142 370 Q450 423 758 370 L754 421 C716 450 678 418 633 440 C587 464 548 421 508 442 C462 468 426 419 378 443 C333 466 292 426 250 441 C204 458 178 430 150 414 Z" fill="url(#icing)" opacity="0.98" />
+            <path d="M160 471 Q450 520 740 471 L740 530 Q450 578 160 530 Z" fill="rgba(255,255,255,0.13)" />
+            <path d="M150 366 Q450 327 750 366" fill="none" stroke="#fff6fc" stroke-width="12" stroke-linecap="round" opacity="0.68" />
+            <path d="M180 489 Q450 532 720 489" fill="none" stroke="#ffd6f7" stroke-width="10" stroke-linecap="round" opacity="0.68" />
+
+            <path d="M235 245 Q450 208 665 245 L642 372 Q450 404 258 372 Z" fill="url(#cakeGold)" />
+            <path d="M247 248 Q450 285 653 248 L650 297 C614 319 584 289 550 306 C515 326 483 292 450 310 C412 329 380 292 343 308 C306 324 278 296 250 304 Z" fill="url(#icing)" opacity="0.99" />
+            <path d="M260 339 Q450 370 640 339" fill="none" stroke="#fff1bd" stroke-width="9" stroke-linecap="round" opacity="0.68" />
+            <path d="M252 248 Q450 220 648 248" fill="none" stroke="#fff7e0" stroke-width="9" stroke-linecap="round" opacity="0.8" />
+          </g>
+
+          <g>
+            <circle cx="220" cy="420" r="12" fill="#ffe871" />
+            <circle cx="292" cy="457" r="9" fill="#88f4ff" />
+            <circle cx="370" cy="413" r="10" fill="#fff" />
+            <circle cx="452" cy="466" r="12" fill="#ffb1eb" />
+            <circle cx="540" cy="412" r="9" fill="#7dfff1" />
+            <circle cx="640" cy="456" r="11" fill="#fff081" />
+            <circle cx="330" cy="287" r="8" fill="#fff" />
+            <circle cx="410" cy="323" r="9" fill="#ff72d6" />
+            <circle cx="490" cy="287" r="8" fill="#84f6ff" />
+            <circle cx="575" cy="325" r="9" fill="#fff289" />
+            <path d="M275 494 c20 -18 43 -18 64 0 c-19 22 -45 22 -64 0Z" fill="#fff7bf" opacity="0.86" />
+            <path d="M553 490 c22 -20 48 -18 68 2 c-22 21 -49 21 -68 -2Z" fill="#c1f8ff" opacity="0.86" />
+          </g>
+
+          <g id="candles">
+            <g transform="translate(278 188)" style="--delay: .08s">
+              <rect class="candle-body" x="0" y="0" width="40" height="84" rx="12" fill="#fff" />
+              <path class="candle-body" d="M8 14 h24 M8 35 h24 M8 56 h24" stroke="#ff68cf" stroke-width="8" stroke-linecap="round" opacity="0.78" />
+              <path class="candle-flame" d="M20 -54 C-4 -20,6 8,20 8 C38 8,49 -18,20 -54Z" fill="url(#flameGrad)" filter="url(#flameGlow)" />
+              <ellipse class="flame-core" cx="20" cy="-12" rx="8" ry="16" fill="#fff" opacity="0.85" />
+            </g>
+            <g transform="translate(340 167)" style="--delay: .20s">
+              <rect class="candle-body" x="0" y="0" width="40" height="86" rx="12" fill="#d6fbff" />
+              <path class="candle-body" d="M8 16 h24 M8 38 h24 M8 60 h24" stroke="#5277ff" stroke-width="8" stroke-linecap="round" opacity="0.72" />
+              <path class="candle-flame" d="M20 -56 C-4 -20,6 8,20 8 C38 8,49 -18,20 -56Z" fill="url(#flameGrad)" filter="url(#flameGlow)" />
+              <ellipse class="flame-core" cx="20" cy="-12" rx="8" ry="16" fill="#fff" opacity="0.85" />
+            </g>
+            <g transform="translate(402 154)" style="--delay: .32s">
+              <rect class="candle-body" x="0" y="0" width="40" height="92" rx="12" fill="#fff5aa" />
+              <path class="candle-body" d="M8 16 h24 M8 40 h24 M8 64 h24" stroke="#ff914d" stroke-width="8" stroke-linecap="round" opacity="0.78" />
+              <path class="candle-flame" d="M20 -58 C-4 -21,6 8,20 8 C38 8,49 -18,20 -58Z" fill="url(#flameGrad)" filter="url(#flameGlow)" />
+              <ellipse class="flame-core" cx="20" cy="-13" rx="8" ry="17" fill="#fff" opacity="0.85" />
+            </g>
+            <g transform="translate(466 154)" style="--delay: .44s">
+              <rect class="candle-body" x="0" y="0" width="40" height="92" rx="12" fill="#ffdff7" />
+              <path class="candle-body" d="M8 16 h24 M8 40 h24 M8 64 h24" stroke="#c84bff" stroke-width="8" stroke-linecap="round" opacity="0.78" />
+              <path class="candle-flame" d="M20 -58 C-4 -21,6 8,20 8 C38 8,49 -18,20 -58Z" fill="url(#flameGrad)" filter="url(#flameGlow)" />
+              <ellipse class="flame-core" cx="20" cy="-13" rx="8" ry="17" fill="#fff" opacity="0.85" />
+            </g>
+            <g transform="translate(526 169)" style="--delay: .56s">
+              <rect class="candle-body" x="0" y="0" width="40" height="86" rx="12" fill="#e7ffe9" />
+              <path class="candle-body" d="M8 16 h24 M8 38 h24 M8 60 h24" stroke="#10cfa5" stroke-width="8" stroke-linecap="round" opacity="0.72" />
+              <path class="candle-flame" d="M20 -56 C-4 -20,6 8,20 8 C38 8,49 -18,20 -56Z" fill="url(#flameGrad)" filter="url(#flameGlow)" />
+              <ellipse class="flame-core" cx="20" cy="-12" rx="8" ry="16" fill="#fff" opacity="0.85" />
+            </g>
+            <g transform="translate(588 189)" style="--delay: .68s">
+              <rect class="candle-body" x="0" y="0" width="40" height="84" rx="12" fill="#fff" />
+              <path class="candle-body" d="M8 14 h24 M8 35 h24 M8 56 h24" stroke="#ff68cf" stroke-width="8" stroke-linecap="round" opacity="0.78" />
+              <path class="candle-flame" d="M20 -54 C-4 -20,6 8,20 8 C38 8,49 -18,20 -54Z" fill="url(#flameGrad)" filter="url(#flameGlow)" />
+              <ellipse class="flame-core" cx="20" cy="-12" rx="8" ry="16" fill="#fff" opacity="0.85" />
+            </g>
+          </g>
+
+          <g>
+            <path class="cake-sparkle" style="--spark-delay: .8s" d="M210 285 l8 19 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8z" fill="#fff7a5" />
+            <path class="cake-sparkle" style="--spark-delay: 1.15s" d="M690 350 l7 16 17 7 -17 7 -7 17 -7 -17 -17 -7 17 -7z" fill="#9df6ff" />
+            <path class="cake-sparkle" style="--spark-delay: 1.55s" d="M376 496 l6 14 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z" fill="#fff" />
+            <path class="cake-sparkle" style="--spark-delay: 1.95s" d="M555 262 l6 13 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z" fill="#ffb3ec" />
+          </g>
+        </svg>
+      </div>
+
+      <section class="final-card" aria-live="polite">
+        <p class="final-eyebrow">С любовью</p>
+        <h2 class="final-title">Ольга, пусть всё сбудется красиво!</h2>
+        <p class="final-text">Пусть в твоей жизни будет больше радости, нежности, здоровья и счастливых мгновений. Я люблю тебя и желаю тебе самого прекрасного года.</p>
+      </section>
+
+      <p class="signature">С любовью — твой муж ✨</p>
+    </main>
+
+    <div class="sound-panel">
+      <button id="musicBtn" class="music-toggle" type="button" aria-pressed="false">🔊 Мелодия</button>
+    </div>
+
+    <div class="intro" id="intro">
+      <div class="intro-card">
+        <div class="intro-small">Для любимой жены</div>
+        <h2>Открытка для любимой жены Ольги</h2>
+        <p>Нажми кнопку — и для тебя откроется нежное праздничное мини-шоу со звёздами, тортом, салютом и самыми тёплыми пожеланиями.</p>
+        <button id="startBtn" class="start-btn" type="button">✨ Открыть открытку</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto" crossorigin="anonymous">
+    <source src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Monkeys_Spinning_Monkeys_by_Kevin_MacLeod.ogg" type="audio/ogg">
+  </audio>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const scene = document.getElementById("scene");
+      const intro = document.getElementById("intro");
+      const startBtn = document.getElementById("startBtn");
+      const musicBtn = document.getElementById("musicBtn");
+      const stageBadge = document.getElementById("stageBadge");
+      const bgMusic = document.getElementById("bgMusic");
+
+      const starsLayer = document.querySelector(".stars");
+      const glitterLayer = document.querySelector(".glitter");
+      const confettiLayer = document.querySelector(".confetti");
+      const fireworksLayer = document.querySelector(".fireworks");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      const isLowEnd = (() => {
+        const mem = navigator.deviceMemory || 4;
+        const cores = navigator.hardwareConcurrency || 4;
+        const width = Math.min(window.innerWidth || 800, window.screen.width || 800);
+        return mem <= 4 || cores <= 6 || width <= 800;
+      })();
+
+      const colors = ["#fff4a8", "#ff65cf", "#64e8ff", "#91ffb0", "#ff9159", "#ffffff", "#b690ff"];
+      const fireworkColors = ["#ffd166", "#ff6b9d", "#a855f7", "#22d3ee", "#06d6a0", "#f9c846", "#ff4d94", "#c084fc"];
+      const rand = (min, max) => Math.random() * (max - min) + min;
+      const pick = (items) => items[Math.floor(Math.random() * items.length)];
+
+      let started = false;
+      let isPlaying = false;
+      let volumeFade = 0;
+      const timers = [];
+
+      function later(delay, fn) {
+        const timer = window.setTimeout(fn, delay);
+        timers.push(timer);
+        return timer;
+      }
+
+      function setBadge(text) {
+        stageBadge.textContent = text;
+      }
+
+      function createStars() {
+        const fragment = document.createDocumentFragment();
+        const count = reduceMotion.matches ? 34 : (isLowEnd ? 66 : 104);
+
+        for (let i = 0; i < count; i += 1) {
+          const star = document.createElement("span");
+          star.className = "star";
+          if (i % 13 === 0) star.classList.add("star-shape");
+          star.style.setProperty("--left", `${rand(0, 100).toFixed(2)}%`);
+          star.style.setProperty("--top", `${rand(1, 82).toFixed(2)}%`);
+          star.style.setProperty("--size", `${rand(1.5, i % 13 === 0 ? 9 : 3.8).toFixed(2)}px`);
+          star.style.setProperty("--color", pick(["#ffffff", "#fff2a8", "#c8f7ff", "#ffd3fb"]));
+          star.style.setProperty("--duration", `${rand(2.4, 6.2).toFixed(2)}s`);
+          star.style.setProperty("--delay", `${rand(-6, 0).toFixed(2)}s`);
+          fragment.appendChild(star);
+        }
+
+        starsLayer.appendChild(fragment);
+      }
+
+      function createGlitter() {
+        if (glitterLayer.childElementCount) return;
+
+        const fragment = document.createDocumentFragment();
+        const count = isLowEnd ? 30 : 54;
+
+        for (let i = 0; i < count; i += 1) {
+          const dot = document.createElement("span");
+          dot.className = "glitter-dot";
+          dot.style.setProperty("--left", `${rand(7, 93).toFixed(2)}%`);
+          dot.style.setProperty("--top", `${rand(36, 92).toFixed(2)}%`);
+          dot.style.setProperty("--size", `${rand(2, 5.2).toFixed(2)}px`);
+          dot.style.setProperty("--color", pick(colors));
+          dot.style.setProperty("--duration", `${rand(5.4, 10.8).toFixed(2)}s`);
+          dot.style.setProperty("--delay", `${rand(-6, 4).toFixed(2)}s`);
+          fragment.appendChild(dot);
+        }
+
+        glitterLayer.appendChild(fragment);
+      }
+
+      function burstConfetti(amount = 34) {
+        if (document.hidden || reduceMotion.matches) return;
+
+        const fragment = document.createDocumentFragment();
+
+        for (let i = 0; i < amount; i += 1) {
+          const piece = document.createElement("span");
+          const delay = rand(0, 0.45);
+          const duration = rand(3.8, 6.2);
+
+          piece.className = "confetti-piece";
+          if (i % 5 === 0) piece.classList.add("circle");
+          if (i % 7 === 0) piece.classList.add("ribbon");
+          piece.style.setProperty("--left", `${rand(-3, 103).toFixed(2)}%`);
+          piece.style.setProperty("--width", `${rand(5, 11).toFixed(2)}px`);
+          piece.style.setProperty("--height", `${rand(7, 16).toFixed(2)}px`);
+          piece.style.setProperty("--color", pick(colors));
+          piece.style.setProperty("--duration", `${duration.toFixed(2)}s`);
+          piece.style.setProperty("--delay", `${delay.toFixed(2)}s`);
+          piece.style.setProperty("--drift", `${rand(-170, 170).toFixed(1)}px`);
+          piece.style.setProperty("--rotate", `${rand(280, 1180).toFixed(0)}deg`);
+          fragment.appendChild(piece);
+
+          later((duration + delay) * 1000 + 200, () => piece.remove());
+        }
+
+        confettiLayer.appendChild(fragment);
+      }
+
+      function launchFirework(x = rand(16, 84), y = rand(14, 40), options = {}) {
+        if (document.hidden || reduceMotion.matches) return;
+
+        const color = options.color || pick(fireworkColors);
+        const count = options.count || Math.floor(rand(isLowEnd ? 16 : 24, isLowEnd ? 26 : 36));
+        const spread = options.spread || (isLowEnd ? 132 : 168);
+        const fragment = document.createDocumentFragment();
+
+        for (let i = 0; i < count; i += 1) {
+          const angle = (i / count) * Math.PI * 2 + rand(-0.08, 0.08);
+          const dist = rand(62, spread);
+          const spark = document.createElement("span");
+          spark.className = "spark";
+          spark.style.setProperty("--left", `${x}%`);
+          spark.style.setProperty("--top", `${y}%`);
+          spark.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+          spark.style.setProperty("--ty", `${Math.sin(angle) * dist}px`);
+          spark.style.setProperty("--color", i % 7 === 0 ? "#ffffff" : color);
+          spark.style.setProperty("--size", `${rand(4.2, 8.2).toFixed(1)}px`);
+          spark.style.setProperty("--duration", `${rand(1.02, 1.38).toFixed(2)}s`);
+          spark.style.setProperty("--delay", `${rand(0, 0.08).toFixed(2)}s`);
+          fragment.appendChild(spark);
+          later(1650, () => spark.remove());
+        }
+
+        const flash = document.createElement("span");
+        flash.className = "spark flash";
+        flash.style.setProperty("--left", `${x}%`);
+        flash.style.setProperty("--top", `${y}%`);
+        flash.style.setProperty("--tx", "0px");
+        flash.style.setProperty("--ty", "0px");
+        flash.style.setProperty("--color", color);
+        flash.style.setProperty("--size", isLowEnd ? "16px" : "20px");
+        flash.style.boxShadow = `0 0 22px ${color}, 0 0 44px ${color}`;
+        fragment.appendChild(flash);
+        later(650, () => flash.remove());
+
+        fireworksLayer.appendChild(fragment);
+      }
+
+      function fireworksSequence(points) {
+        points.forEach(([delay, x, y, count], index) => {
+          later(delay, () => launchFirework(x, y, { count: count || undefined, color: fireworkColors[index % fireworkColors.length] }));
+        });
+      }
+
+      function cleanupEffects() {
+        Array.from(confettiLayer.children).forEach((node) => node.remove());
+        Array.from(fireworksLayer.children).forEach((node) => node.remove());
+      }
+
+      function fadeVolume(target, step = 0.05, interval = 55) {
+        if (!bgMusic) return;
+        clearInterval(volumeFade);
+
+        volumeFade = window.setInterval(() => {
+          const current = bgMusic.volume || 0;
+          if (Math.abs(current - target) <= step) {
+            bgMusic.volume = target;
+            clearInterval(volumeFade);
+            volumeFade = 0;
+            if (target === 0) bgMusic.pause();
+            return;
+          }
+          bgMusic.volume = Math.max(0, Math.min(1, current + (current < target ? step : -step)));
+        }, interval);
+      }
+
+      async function startMusic() {
+        if (!bgMusic) return;
+
+        try {
+          bgMusic.volume = 0;
+          await bgMusic.play();
+          isPlaying = true;
+          fadeVolume(0.7, 0.05, 60);
+          musicBtn.textContent = "🔊 Мелодия";
+          musicBtn.setAttribute("aria-pressed", "true");
+        } catch (error) {
+          musicBtn.textContent = "⚠️ Звук";
+          musicBtn.setAttribute("aria-pressed", "false");
+        }
+      }
+
+      function stopMusic() {
+        if (!bgMusic) return;
+        isPlaying = false;
+        fadeVolume(0, 0.07, 45);
+        musicBtn.textContent = "🔇 Мелодия";
+        musicBtn.setAttribute("aria-pressed", "false");
+      }
+
+      function resumeMusic() {
+        if (!bgMusic) return;
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          fadeVolume(0.7, 0.06, 50);
+          musicBtn.textContent = "🔊 Мелодия";
+          musicBtn.setAttribute("aria-pressed", "true");
+        }).catch(() => {
+          musicBtn.textContent = "⚠️ Звук";
+        });
+      }
+
+      function fitTitle() {
+        const title = document.querySelector(".title");
+        const greeting = document.querySelector(".greeting");
+        if (!title || !greeting) return;
+
+        title.style.fontSize = "";
+        if (getComputedStyle(title).whiteSpace !== "nowrap") return;
+
+        const box = greeting.getBoundingClientRect();
+        const availableWidth = Math.max(230, Math.min(window.innerWidth * 0.94, box.width - 10));
+        const currentSize = parseFloat(getComputedStyle(title).fontSize);
+        const neededWidth = title.scrollWidth;
+
+        if (neededWidth > availableWidth && currentSize > 0) {
+          const fittedSize = Math.max(34, currentSize * (availableWidth / neededWidth) * 0.97);
+          title.style.fontSize = `${fittedSize.toFixed(2)}px`;
+        }
+      }
+
+      function startReducedShow() {
+        scene.classList.add("show-pretitle", "show-title", "show-cake", "candles-on", "show-wish", "show-final", "final-calm");
+        setBadge("С любовью — для Ольги");
+        createGlitter();
+      }
+
+      function startShow() {
+        if (started) return;
+        started = true;
+
+        scene.classList.add("started");
+        intro.classList.add("is-hidden");
+        startMusic();
+
+        if (reduceMotion.matches) {
+          startReducedShow();
+          return;
+        }
+
+        setBadge("Звёзды просыпаются");
+        scene.classList.add("show-pretitle");
+        createGlitter();
+        burstConfetti(isLowEnd ? 14 : 24);
+
+        later(1250, () => {
+          setBadge("Слова любви");
+          scene.classList.add("show-title");
+          launchFirework(24, 25, { count: isLowEnd ? 16 : 22, spread: 122 });
+          later(520, () => launchFirework(76, 24, { count: isLowEnd ? 16 : 22, spread: 122 }));
+        });
+
+        later(3150, () => {
+          setBadge("Праздничный торт");
+          scene.classList.add("show-cake");
+          burstConfetti(isLowEnd ? 16 : 24);
+          later(430, () => scene.classList.add("candles-on"));
+        });
+
+        later(5550, () => {
+          setBadge("Самое тёплое пожелание");
+          scene.classList.add("show-wish");
+        });
+
+        later(8500, () => {
+          setBadge("Салют для Ольги");
+          scene.classList.add("show-final");
+          burstConfetti(isLowEnd ? 28 : 46);
+          fireworksSequence([
+            [0, 22, 24, isLowEnd ? 18 : 28],
+            [360, 78, 24, isLowEnd ? 18 : 28],
+            [860, 50, 18, isLowEnd ? 20 : 32],
+            [1380, 34, 34, isLowEnd ? 16 : 24],
+            [1820, 66, 34, isLowEnd ? 16 : 24]
+          ]);
+        });
+
+        later(12400, () => {
+          setBadge("С любовью — для Ольги");
+          scene.classList.add("final-calm");
+          cleanupEffects();
+        });
+      }
+
+      createStars();
+      fitTitle();
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitTitle).catch(() => {});
+      }
+
+      let titleFitFrame = 0;
+      window.addEventListener("resize", () => {
+        cancelAnimationFrame(titleFitFrame);
+        titleFitFrame = requestAnimationFrame(fitTitle);
+      }, { passive: true });
+
+      startBtn.addEventListener("click", startShow);
+
+      musicBtn.addEventListener("click", () => {
+        if (isPlaying) stopMusic();
+        else resumeMusic();
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          scene.classList.add("paused");
+          if (bgMusic && isPlaying) bgMusic.volume = 0.12;
+        } else {
+          scene.classList.remove("paused");
+          if (bgMusic && isPlaying) fadeVolume(0.7, 0.08, 50);
+        }
+      });
+
+      window.addEventListener("pagehide", () => {
+        timers.forEach((timer) => clearTimeout(timer));
+        clearInterval(volumeFade);
+      });
+    })();
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"7939e04a4baf43c8b86a560f74aac60e","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
